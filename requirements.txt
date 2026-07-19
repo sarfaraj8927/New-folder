@@ -1,0 +1,5 @@
+numpy>=1.25
+pennylane>=0.32
+pennylane-lightning>=0.32
+scipy>=1.11
+matplotlib>=3.8
