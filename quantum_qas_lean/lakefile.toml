@@ -1,0 +1,16 @@
+name = "quantum_qas_lean"
+version = "0.1.0"
+defaultTargets = ["quantum_qas_lean"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "master"
+submodules = false
+
+[[lean_lib]]
+name = "QuantumQasLean"
+
+[[lean_exe]]
+name = "quantum_qas_lean"
+root = "Main"
