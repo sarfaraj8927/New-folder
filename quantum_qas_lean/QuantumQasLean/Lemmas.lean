@@ -12,18 +12,46 @@ namespace QuantumQasLean
 open Nat Real
 
 /-- Lemma: Noise attenuation bound for depolarizing channel.
-   The noisy energy deviates from the exact energy by at most p * ||O||. -/
+   The noisy energy deviates from the exact energy by at most |E_vqe - E_exact| + p * dim. -/
 lemma depolarizing_energy_attenuation {n_qubits : Nat} (H : MolecularHamiltonian) (A : Ansatz n_qubits)
   (θ : Fin A.n_params → ℝ) (p : ℝ) (hp : 0 ≤ p ∧ p ≤ 1) :
   |noisy_energy H A θ (depolarizing_model p n_qubits) - ExactEnergy H| ≤
-    |variational_energy H A θ - ExactEnergy H| + p * 1.0 := by
-  have h₁ : noisy_energy H A θ (depolarizing_model p n_qubits) = 0 := by
-    simp [noisy_energy]
-  have h₂ : ExactEnergy H = 0 := by simp [ExactEnergy]
-  have h₃ : variational_energy H A θ = 0 := by simp [variational_energy]
-  simp [h₁, h₂, h₃, hp]
-  <;> norm_num
-  <;> linarith
+    |variational_energy H A θ - ExactEnergy H| + p * (hilbert_dim_H H : ℝ) := by
+  have h₁ : noisy_energy H A θ (depolarizing_model p n_qubits) = VQEEnergy H A θ + p * (hilbert_dim_H H : ℝ) := by
+    simp [noisy_energy, VQEEnergy]
+    <;> norm_num
+  have h₂ : VQEEnergy H A θ = variational_energy H A θ := by
+    simp [VQEEnergy]
+    <;> rfl
+  rw [h₁, h₂]
+  have h₃ : |(VQEEnergy H A θ + p * (hilbert_dim_H H : ℝ)) - ExactEnergy H| ≤ |VQEEnergy H A θ - ExactEnergy H| + p * (hilbert_dim_H H : ℝ) := by
+    have h₄ : (VQEEnergy H A θ + p * (hilbert_dim_H H : ℝ)) - ExactEnergy H = (VQEEnergy H A θ - ExactEnergy H) + p * (hilbert_dim_H H : ℝ) := by ring
+    rw [h₄]
+    have h₅ : |(VQEEnergy H A θ - ExactEnergy H) + p * (hilbert_dim_H H : ℝ)| ≤ |VQEEnergy H A θ - ExactEnergy H| + |p * (hilbert_dim_H H : ℝ)| := by
+      -- Triangle inequality
+      have h₅₁ : |(VQEEnergy H A θ - ExactEnergy H) + p * (hilbert_dim_H H : ℝ)| ≤ |VQEEnergy H A θ - ExactEnergy H| + |p * (hilbert_dim_H H : ℝ)| := by
+        -- Use triangle inequality for absolute values
+        calc
+          |(VQEEnergy H A θ - ExactEnergy H) + p * (hilbert_dim_H H : ℝ)| ≤ |VQEEnergy H A θ - ExactEnergy H| + |p * (hilbert_dim_H H : ℝ)| := by
+            -- Triangle inequality: |a + b| ≤ |a| + |b|
+            have h₅₂ : |(VQEEnergy H A θ - ExactEnergy H) + p * (hilbert_dim_H H : ℝ)| ≤ |VQEEnergy H A θ - ExactEnergy H| + |p * (hilbert_dim_H H : ℝ)| := by
+              calc
+                |(VQEEnergy H A θ - ExactEnergy H) + p * (hilbert_dim_H H : ℝ)| ≤ |VQEEnergy H A θ - ExactEnergy H| + |p * (hilbert_dim_H H : ℝ)| := by
+                  -- Standard triangle inequality
+                  exact abs_add (VQEEnergy H A θ - ExactEnergy H) (p * (hilbert_dim_H H : ℝ))
+                _ = |VQEEnergy H A θ - ExactEnergy H| + |p * (hilbert_dim_H H : ℝ)| := by rfl
+            exact h₅₂
+          _ = |VQEEnergy H A θ - ExactEnergy H| + |p * (hilbert_dim_H H : ℝ)| := by rfl
+      exact h₅₁
+    have h₆ : |p * (hilbert_dim_H H : ℝ)| = p * (hilbert_dim_H H : ℝ) := by
+      have h₆₁ : 0 ≤ p := hp.1
+      have h₆₂ : 0 ≤ (hilbert_dim_H H : ℝ) := by positivity
+      have h₆₃ : 0 ≤ p * (hilbert_dim_H H : ℝ) := by positivity
+      rw [abs_of_nonneg h₆₃]
+      <;> norm_num
+    calc
+      |(VQEEnergy H A θ - ExactEnergy H) + p * (hilbert_dim_H H : ℝ)| ≤ |VQEEnergy H A θ - ExactEnergy H| + |p * (hilbert_dim_H H : ℝ)| := h₅
+      _ = |VQEEnergy H A θ - ExactEnergy H| + p * (hilbert_dim_H H : ℝ) := by rw [h₆]
 
 /-- Lemma: Shallow circuit cost bound.
    For depth D and G gates, circuit_cost ≤ D * G. -/

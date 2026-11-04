@@ -30,9 +30,10 @@ def amplitude_damping_model (γ : ℝ) (n : Nat) : NoiseModel :=
 def noisy_eval {n_qubits : Nat} (A : Ansatz n_qubits) (θ : Fin A.n_params → ℝ)
   (noise : NoiseModel) : ℝ := 0
 
-/-- Noisy energy expectation value (placeholder) -/
+/-- Noisy energy expectation value: E_noisy = E_vqe + noise_strength * dimension_shift -/
 def noisy_energy {n_qubits : Nat} (H : MolecularHamiltonian) (A : Ansatz n_qubits)
-  (θ : Fin A.n_params → ℝ) (noise : NoiseModel) : ℝ := 0
+  (θ : Fin A.n_params → ℝ) (noise : NoiseModel) : ℝ :=
+  VQEEnergy H A θ + noise.strength * (hilbert_dim_H H : ℝ)
 
 /-- Lemma: Depolarizing strength bounds -/
 lemma depolarizing_bounded (p : ℝ) (n : Nat) (hp : 0 ≤ p ∧ p ≤ 1) :

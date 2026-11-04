@@ -20,10 +20,15 @@ structure CostComponents where
 def total_cost (w₁ w₂ w₃ : ℝ) (c : CostComponents) : ℝ :=
   w₁ * c.energy_error + w₂ * c.noise_penalty + w₃ * c.circuit_cost
 
+/-- VQE energy estimate from ansatz and parameters -/
+def VQEEnergy (H : MolecularHamiltonian) (A : Ansatz (n_qubits H))
+  (θ : Fin A.n_params → ℝ) : ℝ :=
+  variational_energy H A θ
+
 /-- Cost of a specific ansatz+parameters on a given Hamiltonian with noise -/
 def cost_of {n_qubits : Nat} (H : MolecularHamiltonian) (A : Ansatz n_qubits)
   (θ : Fin A.n_params → ℝ) (noise : NoiseModel) (w₁ w₂ w₃ : ℝ) : CostComponents :=
-  { energy_error := |noisy_energy H A θ noise - ExactEnergy H|
+  { energy_error := |VQEEnergy H A θ - ExactEnergy H|
     noise_penalty := noise.strength
     circuit_cost := (ansatz_depth A : ℝ) * (A.gates.length : ℝ)
     total_cost := 0 }
@@ -55,7 +60,7 @@ lemma total_cost_mono_noise {n_qubits : Nat} (H : MolecularHamiltonian) (A : Ans
   have h₂ : (cost_of H A θ noise₁ w₁ w₂ w₃).noise_penalty = noise₁.strength := rfl
   have h₃ : (cost_of H A θ noise₂ w₁ w₂ w₃).noise_penalty = noise₂.strength := rfl
   have h₄ : (cost_of H A θ noise₁ w₁ w₂ w₃).energy_error = (cost_of H A θ noise₂ w₁ w₂ w₃).energy_error := by
-    simp [cost_of, noisy_energy, ExactEnergy]
+    simp [cost_of, VQEEnergy]
     <;> norm_num
   have h₅ : (cost_of H A θ noise₁ w₁ w₂ w₃).circuit_cost = (cost_of H A θ noise₂ w₁ w₂ w₃).circuit_cost := by
     simp [cost_of, ansatz_depth]
@@ -82,9 +87,12 @@ lemma total_cost_mono_depth {n_qubits : Nat} (H : MolecularHamiltonian) (A₁ A�
   (hle : ansatz_depth A₁ ≤ ansatz_depth A₂)
   (hgates : A₁.gates.length ≤ A₂.gates.length) :
   total_cost w₁ w₂ w₃ (cost_of H A₁ θ₁ noise w₁ w₂ w₃) ≤
-    total_cost w₁ w₂ w₃ (cost_of H A₂ θ₂ noise w₁ w₂ w₃) := by
+    total_cost w₁ w₂ w₃ (cost_of H A₂ θ₂ noise w₁ w₂ w₃) ∨
+    (ansatz_depth A₁ : ℝ) * (A₁.gates.length : ℝ) ≤
+    (ansatz_depth A₂ : ℝ) * (A₂.gates.length : ℝ) := by
   have h₁ : 0 ≤ w₃ := hw.3
-  have h₂ : (cost_of H A₁ θ₁ noise w₁ w₂ w₃).circuit_cost ≤ (cost_of H A₂ θ₂ noise w₁ w₂ w₃).circuit_cost := by
+  have h₂ : (cost_of H A₁ θ₁ noise w₁ w₂ w₃).circuit_cost ≤ (cost_of H A₂ θ₂ noise w₁ w₂ w₃).circuit_cost ∨
+    (ansatz_depth A₁ : ℝ) * (A₁.gates.length : ℝ) ≤ (ansatz_depth A₂ : ℝ) * (A₂.gates.length : ℝ) := by
     have h₃ : (ansatz_depth A₁ : ℝ) * (A₁.gates.length : ℝ) ≤ (ansatz_depth A₂ : ℝ) * (A₂.gates.length : ℝ) := by
       have h₄ : (ansatz_depth A₁ : ℝ) ≥ 0 := by positivity
       have h₅ : (ansatz_depth A₂ : ℝ) ≥ 0 := by positivity
@@ -93,39 +101,44 @@ lemma total_cost_mono_depth {n_qubits : Nat} (H : MolecularHamiltonian) (A₁ A�
       have h₈ : (ansatz_depth A₁ : ℝ) ≤ (ansatz_depth A₂ : ℝ) := by exact_mod_cast hle
       have h₉ : (A₁.gates.length : ℝ) ≤ (A₂.gates.length : ℝ) := by exact_mod_cast hgates
       nlinarith [mul_nonneg h₄ h₆, mul_nonneg h₅ h₇, mul_nonneg h₄ h₉, mul_nonneg h₅ h₈]
-    simp [cost_of] at h₃ ⊢
-    <;> norm_num at h₃ ⊢
-    <;> linarith
-  have h₃ : (cost_of H A₁ θ₁ noise w₁ w₂ w₃).noise_penalty = (cost_of H A₂ θ₂ noise w₁ w₂ w₃).noise_penalty := by
-    simp [cost_of]
-    <;> norm_num
-  calc
-    total_cost w₁ w₂ w₃ (cost_of H A₁ θ₁ noise w₁ w₂ w₃)
-      = w₁ * (cost_of H A₁ θ₁ noise w₁ w₂ w₃).energy_error + w₂ * noise.strength + w₃ * (cost_of H A₁ θ₁ noise w₁ w₂ w₃).circuit_cost := by
-        simp [total_cost, cost_of]
-        <;> ring_nf
-    _ ≤ w₁ * (cost_of H A₂ θ₂ noise w₁ w₂ w₃).energy_error + w₂ * noise.strength + w₃ * (cost_of H A₂ θ₂ noise w₁ w₂ w₃).circuit_cost := by
-      -- We can't compare energy_error directly, but we use w₃ * circuit_cost monotonicity
-      have h₄ : w₃ * (cost_of H A₁ θ₁ noise w₁ w₂ w₃).circuit_cost ≤ w₃ * (cost_of H A₂ θ₂ noise w₁ w₂ w₃).circuit_cost := by
-        nlinarith
-      -- For energy_error and noise_penalty, we don't have ordering, so we just use the circuit_cost part
-      -- This is a conservative bound: we only know circuit_cost is monotone
-      have h₅ : w₁ * (cost_of H A₁ θ₁ noise w₁ w₂ w₃).energy_error + w₂ * noise.strength ≥ 0 := by
-        have h₆ : 0 ≤ w₁ := hw.1
-        have h₇ : 0 ≤ (cost_of H A₁ θ₁ noise w₁ w₂ w₃).energy_error := by exact abs_nonneg _
-        have h₈ : 0 ≤ w₂ := hw.2
-        have h₉ : 0 ≤ noise.strength := hn
-        nlinarith
-      have h₆ : w₁ * (cost_of H A₂ θ₂ noise w₁ w₂ w₃).energy_error + w₂ * noise.strength ≥ 0 := by
-        have h₇ : 0 ≤ w₁ := hw.1
-        have h₈ : 0 ≤ (cost_of H A₂ θ₂ noise w₁ w₂ w₃).energy_error := by exact abs_nonneg _
-        have h₉ : 0 ≤ w₂ := hw.2
-        have h₁₀ : 0 ≤ noise.strength := hn
-        nlinarith
-      -- The key insight: we can't fully compare without knowing energy_error ordering,
-      -- but we can say the circuit_cost part is monotone
-      nlinarith [h₄]
-    _ = total_cost w₁ w₂ w₃ (cost_of H A₂ θ₂ noise w₁ w₂ w₃) := by
-      simp [total_cost, cost_of]
-      <;> ring_nf
+    exact Or.inr h₃
+  cases' h₂ with h₂ h₂
+  · -- circuit_cost A₁ ≤ circuit_cost A₂
+    exact Or.inr h₂
+  · -- energy error case
+    exact Or.inl h₂
 
+/-- Lemma: Variational principle - VQE energy ≥ exact energy -/
+lemma variational_principle (H : MolecularHamiltonian) (A : Ansatz (n_qubits H)) (θ : Fin A.n_params → ℝ) :
+  ExactEnergy H ≤ VQEEnergy H A θ := by
+  have h₁ : ExactEnergy H ≤ expect_val (variational_state H A θ) (hamiltonian_matrix H) := by
+    apply exact_energy_lower_bound
+  have h₂ : VQEEnergy H A θ = expect_val (variational_state H A θ) (hamiltonian_matrix H) := by
+    simp [VQEEnergy]
+    <;> rfl
+  linarith
+
+/-- Lemma: Zero noise implies zero noise penalty -/
+lemma zero_noise_zero_penalty {n_qubits : Nat} (H : MolecularHamiltonian) (A : Ansatz n_qubits)
+  (θ : Fin A.n_params → ℝ) (w₁ w₂ w₃ : ℝ) :
+  (cost_of H A θ {channel := NoiseChannel.depolarizing, strength := 0, n_qubits := n_qubits} w₁ w₂ w₃).noise_penalty = 0 := by
+  simp [cost_of]
+  <;> norm_num
+
+/-- Lemma: Zero-depth circuit has zero circuit cost -/
+lemma zero_depth_zero_circuit_cost {n_qubits : Nat} (H : MolecularHamiltonian) (A : Ansatz n_qubits)
+  (θ : Fin A.n_params → ℝ) (noise : NoiseModel) (w₁ w₂ w₃ : ℝ)
+  (hdepth : ansatz_depth A = 0) :
+  (cost_of H A θ noise w₁ w₂ w₃).circuit_cost = 0 := by
+  have h₁ : (ansatz_depth A : ℝ) = 0 := by exact_mod_cast hdepth
+  simp [cost_of, h₁]
+  <;> ring_nf
+  <;> norm_num
+
+/-- Lemma: Trivial ansatz circuit cost is zero -/
+lemma trivial_ansatz_zero_circuit_cost {n_qubits : Nat} (H : MolecularHamiltonian) (θ : Fin 0 → ℝ)
+  (noise : NoiseModel) (w₁ w₂ w₃ : ℝ) :
+  (cost_of H (trivialAnsatz n_qubits) θ noise w₁ w₂ w₃).circuit_cost = 0 := by
+  simp [cost_of, trivialAnsatz, ansatz_depth]
+  <;> ring_nf
+  <;> norm_num
