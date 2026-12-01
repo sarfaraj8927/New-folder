@@ -1,0 +1,7 @@
+# Lean build cache / dependencies (large; regenerate with `lake exe cache get`)
+leanproj/.lake/
+leanproj/.lake/packages/
+# Node
+node_modules/
+# OS
+.DS_Store

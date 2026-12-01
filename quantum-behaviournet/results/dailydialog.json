@@ -1,0 +1,239 @@
+{
+  "base": {
+    "tag": "dailydialog",
+    "n_dialogues": 543,
+    "n_nodes": 60,
+    "n_edges": 320,
+    "M": 3457,
+    "n_abnormal_types": 6,
+    "abnFreq": 13,
+    "density": 0.1807909604519774,
+    "classical_decision": "reverse-drift-override",
+    "classical_dominant": "disgust",
+    "rd_count": 173,
+    "rd_fraction": 0.050043390222736475
+  },
+  "elapsed_s": 0.104,
+  "eps_results": [
+    {
+      "eps": 0.2,
+      "degree_mean_abs_error": 0.04497369726248831,
+      "degree_total_queries": 240,
+      "reverse_drift": {
+        "exact": 0.05004339022273647,
+        "estimate": 0.19055601451257692,
+        "error": 0.14051262428984046,
+        "queries": 4
+      },
+      "mean_delta": {
+        "exact": 0.3615851894706394,
+        "estimate": 0.35488007876425043,
+        "error": 0.0067051107063889615,
+        "queries": 16
+      },
+      "abnormal": {
+        "exactFrac": 0.0037604859704946487,
+        "estimateFrac": 0.034954375834283735,
+        "countEstimate": 120.83727725911888,
+        "error": 0.031193889863789088,
+        "countQueries": 4,
+        "searchQueries": 17
+      },
+      "dual_voting": {
+        "dominant": "joy",
+        "queries": 2,
+        "scores": [
+          28.864214126541835,
+          23.426480742954112,
+          2.8284271247461903
+        ]
+      },
+      "walk": {
+        "closeness": {
+          "queries": 465,
+          "classicalOps": 207420
+        },
+        "betweenness": {
+          "queries": 465,
+          "classicalOps": 228684.80614419066
+        }
+      }
+    },
+    {
+      "eps": 0.1,
+      "degree_mean_abs_error": 0.030520006060750348,
+      "degree_total_queries": 480,
+      "reverse_drift": {
+        "exact": 0.05004339022273647,
+        "estimate": 0,
+        "error": 0.05004339022273647,
+        "queries": 8
+      },
+      "mean_delta": {
+        "exact": 0.3615851894706394,
+        "estimate": 0.3815378965098317,
+        "error": 0.01995270703919233,
+        "queries": 32
+      },
+      "abnormal": {
+        "exactFrac": 0.0037604859704946487,
+        "estimateFrac": 0.06862295625273636,
+        "countEstimate": 237.22955976570958,
+        "error": 0.06486247028224171,
+        "countQueries": 8,
+        "searchQueries": 17
+      },
+      "dual_voting": {
+        "dominant": "joy",
+        "queries": 2,
+        "scores": [
+          28.864214126541835,
+          23.426480742954112,
+          2.8284271247461903
+        ]
+      },
+      "walk": {
+        "closeness": {
+          "queries": 465,
+          "classicalOps": 207420
+        },
+        "betweenness": {
+          "queries": 465,
+          "classicalOps": 228684.80614419066
+        }
+      }
+    },
+    {
+      "eps": 0.05,
+      "degree_mean_abs_error": 0.01974465965977222,
+      "degree_total_queries": 960,
+      "reverse_drift": {
+        "exact": 0.05004339022273647,
+        "estimate": 0.0077837062272288066,
+        "error": 0.04225968399550766,
+        "queries": 16
+      },
+      "mean_delta": {
+        "exact": 0.3615851894706394,
+        "estimate": 0.4088364370619785,
+        "error": 0.047251247591339085,
+        "queries": 63
+      },
+      "abnormal": {
+        "exactFrac": 0.0037604859704946487,
+        "estimateFrac": 0.053303195177656915,
+        "countEstimate": 184.26914572915996,
+        "error": 0.049542709207162264,
+        "countQueries": 16,
+        "searchQueries": 17
+      },
+      "dual_voting": {
+        "dominant": "joy",
+        "queries": 2,
+        "scores": [
+          28.864214126541835,
+          23.426480742954112,
+          2.8284271247461903
+        ]
+      },
+      "walk": {
+        "closeness": {
+          "queries": 465,
+          "classicalOps": 207420
+        },
+        "betweenness": {
+          "queries": 465,
+          "classicalOps": 228684.80614419066
+        }
+      }
+    },
+    {
+      "eps": 0.02,
+      "degree_mean_abs_error": 0.008348925831842748,
+      "degree_total_queries": 2400,
+      "reverse_drift": {
+        "exact": 0.05004339022273647,
+        "estimate": 0.05939073666641938,
+        "error": 0.00934734644368291,
+        "queries": 40
+      },
+      "mean_delta": {
+        "exact": 0.3615851894706394,
+        "estimate": 0.3746304535247292,
+        "error": 0.013045264054089789,
+        "queries": 158
+      },
+      "abnormal": {
+        "exactFrac": 0.0037604859704946487,
+        "estimateFrac": 0.00563515846159806,
+        "countEstimate": 19.48074280174449,
+        "error": 0.001874672491103411,
+        "countQueries": 40,
+        "searchQueries": 17
+      },
+      "dual_voting": {
+        "dominant": "joy",
+        "queries": 2,
+        "scores": [
+          28.864214126541835,
+          23.426480742954112,
+          2.8284271247461903
+        ]
+      },
+      "walk": {
+        "closeness": {
+          "queries": 465,
+          "classicalOps": 207420
+        },
+        "betweenness": {
+          "queries": 465,
+          "classicalOps": 228684.80614419066
+        }
+      }
+    },
+    {
+      "eps": 0.01,
+      "degree_mean_abs_error": 0.003970260151323666,
+      "degree_total_queries": 4740,
+      "reverse_drift": {
+        "exact": 0.05004339022273647,
+        "estimate": 0.05002870714934992,
+        "error": 0.000014683073386548284,
+        "queries": 79
+      },
+      "mean_delta": {
+        "exact": 0.3615851894706394,
+        "estimate": 0.36625886269248087,
+        "error": 0.004673673221841479,
+        "queries": 315
+      },
+      "abnormal": {
+        "exactFrac": 0.0037604859704946487,
+        "estimateFrac": 0.010283117997539542,
+        "countEstimate": 35.5487389174942,
+        "error": 0.006522632027044893,
+        "countQueries": 79,
+        "searchQueries": 17
+      },
+      "dual_voting": {
+        "dominant": "joy",
+        "queries": 2,
+        "scores": [
+          28.864214126541835,
+          23.426480742954112,
+          2.8284271247461903
+        ]
+      },
+      "walk": {
+        "closeness": {
+          "queries": 465,
+          "classicalOps": 207420
+        },
+        "betweenness": {
+          "queries": 465,
+          "classicalOps": 228684.80614419066
+        }
+      }
+    }
+  ]
+}

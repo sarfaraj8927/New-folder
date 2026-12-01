@@ -1,0 +1,477 @@
+{
+  "amplitude_estimation": [
+    {
+      "kind": "synthetic",
+      "p": 0.05,
+      "m": 3,
+      "exact": 0.05,
+      "estimate": 0,
+      "error": 0.05,
+      "queries": 7,
+      "twoQubitGates": 7
+    },
+    {
+      "kind": "synthetic",
+      "p": 0.05,
+      "m": 5,
+      "exact": 0.05,
+      "estimate": 0.038060233744356756,
+      "error": 0.011939766255643247,
+      "queries": 31,
+      "twoQubitGates": 31
+    },
+    {
+      "kind": "synthetic",
+      "p": 0.05,
+      "m": 7,
+      "exact": 0.05,
+      "estimate": 0.04800535343827844,
+      "error": 0.001994646561721561,
+      "queries": 127,
+      "twoQubitGates": 127
+    },
+    {
+      "kind": "synthetic",
+      "p": 0.05,
+      "m": 9,
+      "exact": 0.05,
+      "estimate": 0.05066276715302308,
+      "error": 0.000662767153023075,
+      "queries": 511,
+      "twoQubitGates": 511
+    },
+    {
+      "kind": "synthetic",
+      "p": 0.1,
+      "m": 3,
+      "exact": 0.1,
+      "estimate": 0.14644660940672624,
+      "error": 0.046446609406726236,
+      "queries": 7,
+      "twoQubitGates": 7
+    },
+    {
+      "kind": "synthetic",
+      "p": 0.1,
+      "m": 5,
+      "exact": 0.1,
+      "estimate": 0.0842651938487274,
+      "error": 0.01573480615127261,
+      "queries": 31,
+      "twoQubitGates": 31
+    },
+    {
+      "kind": "synthetic",
+      "p": 0.1,
+      "m": 7,
+      "exact": 0.1,
+      "estimate": 0.0983962342596775,
+      "error": 0.0016037657403225047,
+      "queries": 127,
+      "twoQubitGates": 127
+    },
+    {
+      "kind": "synthetic",
+      "p": 0.1,
+      "m": 9,
+      "exact": 0.1,
+      "estimate": 0.0983962342596775,
+      "error": 0.0016037657403225047,
+      "queries": 511,
+      "twoQubitGates": 511
+    },
+    {
+      "kind": "synthetic",
+      "p": 0.3,
+      "m": 3,
+      "exact": 0.3,
+      "estimate": 0.14644660940672632,
+      "error": 0.15355339059327366,
+      "queries": 7,
+      "twoQubitGates": 7
+    },
+    {
+      "kind": "synthetic",
+      "p": 0.3,
+      "m": 5,
+      "exact": 0.3,
+      "estimate": 0.3086582838174551,
+      "error": 0.008658283817455092,
+      "queries": 31,
+      "twoQubitGates": 31
+    },
+    {
+      "kind": "synthetic",
+      "p": 0.3,
+      "m": 7,
+      "exact": 0.3,
+      "estimate": 0.3086582838174551,
+      "error": 0.008658283817455092,
+      "queries": 127,
+      "twoQubitGates": 127
+    },
+    {
+      "kind": "synthetic",
+      "p": 0.3,
+      "m": 9,
+      "exact": 0.3,
+      "estimate": 0.297379342997505,
+      "error": 0.002620657002494975,
+      "queries": 511,
+      "twoQubitGates": 511
+    },
+    {
+      "kind": "synthetic",
+      "p": 0.5,
+      "m": 3,
+      "exact": 0.5,
+      "estimate": 0.4999999999999999,
+      "error": 1.1102230246251565e-16,
+      "queries": 7,
+      "twoQubitGates": 7
+    },
+    {
+      "kind": "synthetic",
+      "p": 0.5,
+      "m": 5,
+      "exact": 0.5,
+      "estimate": 0.5000000000000001,
+      "error": 1.1102230246251565e-16,
+      "queries": 31,
+      "twoQubitGates": 31
+    },
+    {
+      "kind": "synthetic",
+      "p": 0.5,
+      "m": 7,
+      "exact": 0.5,
+      "estimate": 0.4999999999999999,
+      "error": 1.1102230246251565e-16,
+      "queries": 127,
+      "twoQubitGates": 127
+    },
+    {
+      "kind": "synthetic",
+      "p": 0.5,
+      "m": 9,
+      "exact": 0.5,
+      "estimate": 0.4999999999999999,
+      "error": 1.1102230246251565e-16,
+      "queries": 511,
+      "twoQubitGates": 511
+    },
+    {
+      "kind": "synthetic",
+      "p": 0.7,
+      "m": 3,
+      "exact": 0.7,
+      "estimate": 0.8535533905932737,
+      "error": 0.15355339059327378,
+      "queries": 7,
+      "twoQubitGates": 7
+    },
+    {
+      "kind": "synthetic",
+      "p": 0.7,
+      "m": 5,
+      "exact": 0.7,
+      "estimate": 0.691341716182545,
+      "error": 0.008658283817454926,
+      "queries": 31,
+      "twoQubitGates": 31
+    },
+    {
+      "kind": "synthetic",
+      "p": 0.7,
+      "m": 7,
+      "exact": 0.7,
+      "estimate": 0.691341716182545,
+      "error": 0.008658283817454926,
+      "queries": 127,
+      "twoQubitGates": 127
+    },
+    {
+      "kind": "synthetic",
+      "p": 0.7,
+      "m": 9,
+      "exact": 0.7,
+      "estimate": 0.7026206570024948,
+      "error": 0.0026206570024948084,
+      "queries": 511,
+      "twoQubitGates": 511
+    },
+    {
+      "kind": "synthetic",
+      "p": 0.9,
+      "m": 3,
+      "exact": 0.9,
+      "estimate": 0.8535533905932737,
+      "error": 0.04644660940672629,
+      "queries": 7,
+      "twoQubitGates": 7
+    },
+    {
+      "kind": "synthetic",
+      "p": 0.9,
+      "m": 5,
+      "exact": 0.9,
+      "estimate": 0.9157348061512728,
+      "error": 0.015734806151272762,
+      "queries": 31,
+      "twoQubitGates": 31
+    },
+    {
+      "kind": "synthetic",
+      "p": 0.9,
+      "m": 7,
+      "exact": 0.9,
+      "estimate": 0.9016037657403224,
+      "error": 0.0016037657403223937,
+      "queries": 127,
+      "twoQubitGates": 127
+    },
+    {
+      "kind": "synthetic",
+      "p": 0.9,
+      "m": 9,
+      "exact": 0.9,
+      "estimate": 0.9016037657403224,
+      "error": 0.0016037657403223937,
+      "queries": 511,
+      "twoQubitGates": 511
+    },
+    {
+      "kind": "synthetic",
+      "p": 0.95,
+      "m": 3,
+      "exact": 0.95,
+      "estimate": 1,
+      "error": 0.050000000000000044,
+      "queries": 7,
+      "twoQubitGates": 7
+    },
+    {
+      "kind": "synthetic",
+      "p": 0.95,
+      "m": 5,
+      "exact": 0.95,
+      "estimate": 0.9619397662556434,
+      "error": 0.011939766255643414,
+      "queries": 31,
+      "twoQubitGates": 31
+    },
+    {
+      "kind": "synthetic",
+      "p": 0.95,
+      "m": 7,
+      "exact": 0.95,
+      "estimate": 0.9519946465617217,
+      "error": 0.001994646561721769,
+      "queries": 127,
+      "twoQubitGates": 127
+    },
+    {
+      "kind": "synthetic",
+      "p": 0.95,
+      "m": 9,
+      "exact": 0.95,
+      "estimate": 0.9493372328469769,
+      "error": 0.0006627671530230472,
+      "queries": 511,
+      "twoQubitGates": 511
+    },
+    {
+      "kind": "dataset",
+      "tag": "dailydialog",
+      "m": 3,
+      "exact": 0.03143118706133659,
+      "estimate": 0,
+      "error": 0.03143118706133659,
+      "queries": 7,
+      "twoQubitGates": 7,
+      "nv": 3
+    },
+    {
+      "kind": "dataset",
+      "tag": "dailydialog",
+      "m": 5,
+      "exact": 0.03143118706133659,
+      "estimate": 0.03806023374435662,
+      "error": 0.006629046683020029,
+      "queries": 31,
+      "twoQubitGates": 31,
+      "nv": 3
+    },
+    {
+      "kind": "dataset",
+      "tag": "dailydialog",
+      "m": 7,
+      "exact": 0.03143118706133659,
+      "estimate": 0.029227967408489607,
+      "error": 0.0022032196528469807,
+      "queries": 127,
+      "twoQubitGates": 127,
+      "nv": 3
+    },
+    {
+      "kind": "dataset",
+      "tag": "conversation_emo",
+      "m": 3,
+      "exact": 0.5343915343915344,
+      "estimate": 0.5000000000000001,
+      "error": 0.034391534391534306,
+      "queries": 7,
+      "twoQubitGates": 7,
+      "nv": 3
+    },
+    {
+      "kind": "dataset",
+      "tag": "conversation_emo",
+      "m": 5,
+      "exact": 0.5343915343915344,
+      "estimate": 0.5000000000000001,
+      "error": 0.034391534391534306,
+      "queries": 31,
+      "twoQubitGates": 31,
+      "nv": 3
+    },
+    {
+      "kind": "dataset",
+      "tag": "conversation_emo",
+      "m": 7,
+      "exact": 0.5343915343915344,
+      "estimate": 0.5245338371637089,
+      "error": 0.00985769722782548,
+      "queries": 127,
+      "twoQubitGates": 127,
+      "nv": 3
+    },
+    {
+      "kind": "dataset",
+      "tag": "emotion_sentences",
+      "m": 3,
+      "exact": 0.3206442166910688,
+      "estimate": 0.4999999999999999,
+      "error": 0.1793557833089311,
+      "queries": 7,
+      "twoQubitGates": 7,
+      "nv": 3
+    },
+    {
+      "kind": "dataset",
+      "tag": "emotion_sentences",
+      "m": 5,
+      "exact": 0.3206442166910688,
+      "estimate": 0.3086582838174551,
+      "error": 0.011985932873613714,
+      "queries": 31,
+      "twoQubitGates": 31,
+      "nv": 3
+    },
+    {
+      "kind": "dataset",
+      "tag": "emotion_sentences",
+      "m": 7,
+      "exact": 0.3206442166910688,
+      "estimate": 0.33155507330389,
+      "error": 0.010910856612821207,
+      "queries": 127,
+      "twoQubitGates": 127,
+      "nv": 3
+    }
+  ],
+  "grover": [
+    {
+      "nv": 3,
+      "dim": 8,
+      "nMarked": 1,
+      "iters": 3,
+      "found": 0,
+      "success": true,
+      "markedProb": 0.9453125000000003,
+      "prob": 0.9453125000000003,
+      "queries": 2
+    },
+    {
+      "nv": 3,
+      "dim": 8,
+      "nMarked": 2,
+      "iters": 2,
+      "found": 0,
+      "success": true,
+      "markedProb": 0.9999999999999998,
+      "prob": 0.4999999999999999,
+      "queries": 1
+    },
+    {
+      "nv": 3,
+      "dim": 8,
+      "nMarked": 3,
+      "iters": 2,
+      "found": 0,
+      "success": true,
+      "markedProb": 0.990234375,
+      "prob": 0.330078125,
+      "queries": 3
+    },
+    {
+      "nv": 4,
+      "dim": 16,
+      "nMarked": 1,
+      "iters": 4,
+      "found": 0,
+      "success": true,
+      "markedProb": 0.9613189697265625,
+      "prob": 0.9613189697265625,
+      "queries": 3
+    },
+    {
+      "nv": 4,
+      "dim": 16,
+      "nMarked": 2,
+      "iters": 3,
+      "found": 0,
+      "success": true,
+      "markedProb": 0.9453125,
+      "prob": 0.47265625,
+      "queries": 2
+    },
+    {
+      "nv": 4,
+      "dim": 16,
+      "nMarked": 3,
+      "iters": 2,
+      "found": 0,
+      "success": true,
+      "markedProb": 0.94921875,
+      "prob": 0.31640625,
+      "queries": 1
+    }
+  ],
+  "durr_hoyer": [
+    {
+      "n": 16,
+      "found": 1,
+      "trueMin": 1,
+      "success": true,
+      "queries": 16
+    },
+    {
+      "n": 32,
+      "found": 1,
+      "trueMin": 1,
+      "success": true,
+      "queries": 29
+    }
+  ],
+  "summary": {
+    "ae_synthetic_cases": 28,
+    "ae_synthetic_max_error": 0.15355339059327378,
+    "ae_dataset_cases": 9,
+    "ae_dataset_max_error": 0.1793557833089311,
+    "grover_cases": 6,
+    "grover_all_success": true,
+    "durr_hoyer_cases": 2,
+    "durr_hoyer_all_success": true
+  }
+}

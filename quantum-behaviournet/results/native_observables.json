@@ -1,0 +1,29 @@
+[
+  {
+    "tag": "dailydialog",
+    "n_dialogues": 543,
+    "mean_fidelity": 0.6486209866817985,
+    "mean_qjsd": 0.2856149229800412,
+    "spectral_gap": 0.23606435606341247,
+    "mixing_time": 4.23613296253576,
+    "lambda2": 0.7639356439365946
+  },
+  {
+    "tag": "conversation_emo",
+    "n_dialogues": 129,
+    "mean_fidelity": 0.8119335347432024,
+    "mean_qjsd": 0.1556521150991355,
+    "spectral_gap": 4.884981308350689e-15,
+    "mixing_time": null,
+    "lambda2": 1
+  },
+  {
+    "tag": "emotion_sentences",
+    "n_dialogues": 600,
+    "mean_fidelity": 0.4620327236771495,
+    "mean_qjsd": 0.4282671095884357,
+    "spectral_gap": 0.3853929955630888,
+    "mixing_time": 2.5947539563839843,
+    "lambda2": 0.6146070044369196
+  }
+]

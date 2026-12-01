@@ -1,0 +1,13 @@
+{
+  "name": "quantum-behaviournet",
+  "version": "1.0.0",
+  "description": "Quantum mathematical model and efficient algorithm counterpart to BehaviourNet (abnormal emotional-shift detection), with theoretical validation and experimental validation on several datasets.",
+  "type": "module",
+  "scripts": {
+    "download": "node src/experiments/download_data.mjs",
+    "run": "node src/experiments/run_all.mjs",
+    "figures": "node src/experiments/make_figures.mjs",
+    "all": "node src/experiments/download_data.mjs && node src/experiments/run_all.mjs && node src/experiments/make_figures.mjs"
+  },
+  "license": "MIT"
+}

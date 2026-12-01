@@ -1,0 +1,53 @@
+[
+  {
+    "tag": "dailydialog",
+    "source": "pixelsandpointers/better_daily_dialog",
+    "rows": 4000,
+    "dialogues": 543,
+    "utterances": 4000,
+    "dist": {
+      "neutral": 3013,
+      "joy": 752,
+      "surprise": 103,
+      "fear": 11,
+      "disgust": 41,
+      "sadness": 34,
+      "anger": 46
+    }
+  },
+  {
+    "tag": "conversation_emo",
+    "source": "Svenni551/conversation-emotion-dataset",
+    "rows": 129,
+    "dialogues": 129,
+    "utterances": 318,
+    "dist": {
+      "anger": 99,
+      "neutral": 217,
+      "sadness": 2
+    }
+  },
+  {
+    "tag": "dakshemotion",
+    "source": "Daksh1/emotion_conversations",
+    "rows": 3000,
+    "dialogues": 0,
+    "utterances": 0,
+    "dist": {}
+  },
+  {
+    "tag": "emotion_sentences",
+    "source": "dair-ai/emotion",
+    "rows": 3000,
+    "dialogues": 600,
+    "utterances": 3000,
+    "dist": {
+      "neutral": 847,
+      "fear": 415,
+      "disgust": 242,
+      "sadness": 120,
+      "joy": 341,
+      "anger": 1035
+    }
+  }
+]
