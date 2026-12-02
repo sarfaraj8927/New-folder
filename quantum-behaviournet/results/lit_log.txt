@@ -1,0 +1,21 @@
+total unique records: 48
+by source: { SemanticScholar: 12, Crossref: 24, EuropePMC: 12 }
+with DOI: 43 | OA: 15
+
+top 15 by citations:
+  [1012] 2003 Quantum walk algorithm for element distinctness (SemanticScholar)
+  [117] 2024 Quantum deep learning-based anomaly detection for enhanced network security (Crossref)
+  [74] 2025 FrameERC: Framelet Transform Based Multimodal Graph Neural Networks for Emotion  (Crossref)
+  [40] 2021 A Discourse-Aware Graph Neural Network for Emotion Recognition in Multi-Party Co (Crossref)
+  [8] 2022 Optimal deterministic quantum algorithm for the promised element distinctness pr (SemanticScholar)
+  [7] 2023 Quantum algorithm for minimum dominating set problem with circuit design (SemanticScholar)
+  [6] 2023 Development of Text Summarization Method based on Graph Theory and Malatya Centr (Crossref)
+  [5] 2024 Quantum Approximate k-Minimum Finding (SemanticScholar)
+  [5] 2021 A sublinear query quantum algorithm for s-t minimum cut on dense simple graphs (SemanticScholar)
+  [4] 2008 Quantum Algorithm for Element Distinctness (SemanticScholar)
+  [3] 2023 Quantum Algorithm for Finding Minimum Values in a Quantum Random Access Memory (SemanticScholar)
+  [2] 2022 A Centrality Based Genetic Algorithm for the Graph Burning Problem (Crossref)
+  [2] 2022 Total Centrality: A New Centrality Measure Using Graph Neural Network (Crossref)
+  [2] 2020 Approaches to Network Anomaly Detection (Crossref)
+  [1] 2025 A Hybrid Post Quantum Cryptography and Quantum Machine Learning Framework for Se (Crossref)
+EXIT=0
